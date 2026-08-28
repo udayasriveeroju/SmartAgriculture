@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ t('alerts') }} — {{ t('app_name') }}{% endblock %}
+{% block content %}
+<h2>⚠️ {{ t('alerts') }}</h2>
+<p class="hint">Alerts are generated automatically from disease detection, weather, and soil analysis results.</p>
+
+{% if alerts %}
+    {% for a in alerts %}
+    <div class="alert-item severity-{{ a.severity }} {{ 'is-read' if a.is_read }}">
+        <div>
+            <span class="badge">{{ a.category }}</span>
+            <span class="badge" style="background:#999;">{{ a.severity }}</span>
+            <p style="margin:0.5rem 0 0.2rem;">{{ a.message }}</p>
+            <p class="hint" style="margin:0;">{{ a.created_at.strftime('%d %b %Y, %H:%M') }}</p>
+        </div>
+        {% if not a.is_read %}
+            <a href="{{ url_for('alerts.mark_read', alert_id=a.id) }}" class="btn btn-outline" style="padding:0.4rem 0.8rem;font-size:0.8rem;">Mark read</a>
+        {% endif %}
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="card"><p class="hint">{{ t('no_records') }}</p></div>
+{% endif %}
+{% endblock %}

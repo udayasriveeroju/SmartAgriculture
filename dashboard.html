@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dashboard') }} — {{ t('app_name') }}{% endblock %}
+{% block content %}
+<h2>{{ t('welcome') }}, {{ session.full_name }} 👋</h2>
+<p class="hint">Here's a quick look at your farm's current status.</p>
+
+<div class="dash-grid">
+    <div class="dash-card">
+        <div class="icon">🌱</div>
+        <h3>{{ t('crop_health') }}</h3>
+        {% if latest_crop %}
+            <div class="value">{{ latest_crop.health_status }}</div>
+            <div class="sub">{{ latest_crop.crop_name }} · {{ latest_crop.recorded_at.strftime('%d %b %Y') }}</div>
+        {% else %}
+            <div class="sub">{{ t('no_records') }}</div>
+        {% endif %}
+    </div>
+
+    <div class="dash-card {{ 'alert-border' if latest_disease and latest_disease.predicted_label != 'Healthy' }}">
+        <div class="icon">🐛</div>
+        <h3>{{ t('disease_pest_alerts') }}</h3>
+        {% if latest_disease %}
+            <div class="value">{{ latest_disease.predicted_label }}</div>
+            <div class="sub">{{ (latest_disease.confidence * 100) | round(1) }}% confidence</div>
+        {% else %}
+            <div class="sub">{{ t('no_records') }}</div>
+        {% endif %}
+    </div>
+
+    <div class="dash-card sky-border">
+        <div class="icon">🌦️</div>
+        <h3>{{ t('weather_information') }}</h3>
+        {% if latest_weather %}
+            <div class="value">{{ latest_weather.temperature }}°C · {{ latest_weather.humidity }}% humidity</div>
+            <div class="sub">{{ latest_weather.rainfall_condition | title }} rainfall</div>
+        {% else %}
+            <div class="sub">{{ t('no_records') }}</div>
+        {% endif %}
+    </div>
+
+    <div class="dash-card gold-border">
+        <div class="icon">💧</div>
+        <h3>{{ t('irrigation_status') }}</h3>
+        {% if latest_irrigation %}
+            <div class="value">{{ latest_irrigation.soil_moisture }}% moisture</div>
+            <div class="sub">{{ latest_irrigation.recommendation[:60] }}...</div>
+        {% else %}
+            <div class="sub">{{ t('no_records') }}</div>
+        {% endif %}
+    </div>
+
+    <div class="dash-card soil-border">
+        <div class="icon">🟤</div>
+        <h3>{{ t('soil_health') }}</h3>
+        {% if latest_soil %}
+            <div class="value">pH {{ latest_soil.ph_value }}</div>
+            <div class="sub">N {{ latest_soil.nitrogen }} · P {{ latest_soil.phosphorus }} · K {{ latest_soil.potassium }}</div>
+        {% else %}
+            <div class="sub">{{ t('no_records') }}</div>
+        {% endif %}
+    </div>
+
+    <div class="dash-card {{ 'alert-border' if alert_count > 0 }}">
+        <div class="icon">📊</div>
+        <h3>{{ t('historical_analysis') }}</h3>
+        <div class="value">{{ total_scans }} scan(s) recorded</div>
+        <div class="sub">{{ alert_count }} unread alert(s)</div>
+    </div>
+</div>
+
+{% if unread_alerts %}
+<div class="card">
+    <h3>Recent Alerts</h3>
+    {% for a in unread_alerts %}
+        <div class="alert-item severity-{{ a.severity }}">
+            <div>
+                <span class="badge">{{ a.category }}</span>
+                <p style="margin:0.4rem 0 0;">{{ a.message }}</p>
+            </div>
+        </div>
+    {% endfor %}
+    <a href="{{ url_for('alerts.alerts') }}" class="btn btn-outline" style="margin-top:0.6rem;">{{ t('alerts') }} →</a>
+</div>
+{% endif %}
+{% endblock %}

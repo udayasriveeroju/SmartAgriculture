@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ t('profile') }} — {{ t('app_name') }}{% endblock %}
+{% block content %}
+<h2>👤 {{ t('profile') }}</h2>
+
+<div class="card" style="max-width:520px;">
+    <form method="POST">
+        <div class="form-group">
+            <label for="full_name">{{ t('full_name') }}</label>
+            <input type="text" id="full_name" name="full_name" value="{{ user.full_name }}" required>
+        </div>
+        <div class="form-group">
+            <label>{{ t('username') }}</label>
+            <input type="text" value="{{ user.username }}" disabled>
+        </div>
+        <div class="form-group">
+            <label>{{ t('email') }}</label>
+            <input type="text" value="{{ user.email }}" disabled>
+        </div>
+        <div class="form-group">
+            <label for="farm_location">{{ t('farm_location') }}</label>
+            <input type="text" id="farm_location" name="farm_location" value="{{ user.farm_location or '' }}">
+        </div>
+        <div class="form-group">
+            <label for="preferred_language">Preferred Language</label>
+            <select id="preferred_language" name="preferred_language">
+                <option value="en" {{ 'selected' if user.preferred_language == 'en' }}>English</option>
+                <option value="te" {{ 'selected' if user.preferred_language == 'te' }}>తెలుగు (Telugu)</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+    </form>
+</div>
+{% endblock %}

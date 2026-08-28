@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="{{ current_lang }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{{ t('app_name') }}{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <a href="{{ url_for('main.home') }}" class="brand">
+            <span class="leaf-mark">🌾</span> {{ t('app_name') }}
+        </a>
+        <nav class="nav-links">
+            {% if session.user_id %}
+                <a href="{{ url_for('dashboard.dashboard') }}">{{ t('dashboard') }}</a>
+                <a href="{{ url_for('disease.disease_detection') }}">{{ t('disease_detection') }}</a>
+                <a href="{{ url_for('soil.soil_analysis') }}">{{ t('soil_analysis') }}</a>
+                <a href="{{ url_for('weather.weather_advisory') }}">{{ t('weather_advisory') }}</a>
+                <a href="{{ url_for('irrigation.irrigation') }}">{{ t('irrigation') }}</a>
+                <a href="{{ url_for('history.history') }}">{{ t('history') }}</a>
+                <a href="{{ url_for('alerts.alerts') }}">{{ t('alerts') }}</a>
+                <a href="{{ url_for('profile.profile') }}">{{ t('profile') }}</a>
+                <a href="{{ url_for('auth.logout') }}">{{ t('logout') }}</a>
+            {% else %}
+                <a href="{{ url_for('auth.login') }}">{{ t('login') }}</a>
+                <a href="{{ url_for('auth.register') }}">{{ t('register') }}</a>
+            {% endif %}
+            <span class="lang-switch">
+                <a href="{{ url_for('main.set_language', lang='en') }}" class="{{ 'active' if current_lang == 'en' }}">EN</a>
+                <a href="{{ url_for('main.set_language', lang='te') }}" class="{{ 'active' if current_lang == 'te' }}">తె</a>
+            </span>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-list">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        🌱 {{ t('app_name') }} — {{ t('tagline') }} · Prototype for demonstration purposes
+    </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

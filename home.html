@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ t('app_name') }} — {{ t('tagline') }}{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="furrow-lines"></div>
+    <h1>{{ t('tagline') }}</h1>
+    <p>Upload a photo of a crop leaf, enter your soil and weather details, and get simple, farmer-friendly advice — all in one place, in your own language.</p>
+    <a href="{{ url_for('auth.register') }}" class="btn btn-gold">{{ t('get_started') }} →</a>
+    <a href="{{ url_for('auth.login') }}" class="btn btn-outline" style="border-color:#fff;color:#fff;margin-left:0.5rem;">{{ t('login') }}</a>
+</section>
+
+<div class="feature-grid">
+    <div class="feature-item">
+        <div class="icon">🌱</div>
+        <h3>Crop Disease Detection</h3>
+        <p class="hint">Upload a leaf photo and get a possible disease name with confidence score and recommendations.</p>
+    </div>
+    <div class="feature-item">
+        <div class="icon">🟤</div>
+        <h3>Soil Health Analysis</h3>
+        <p class="hint">Enter moisture, pH, nitrogen, phosphorus and potassium to get clear, simple guidance.</p>
+    </div>
+    <div class="feature-item">
+        <div class="icon">🌦️</div>
+        <h3>Weather Advisory</h3>
+        <p class="hint">Get irrigation and disease-risk tips based on temperature, humidity and rainfall.</p>
+    </div>
+    <div class="feature-item">
+        <div class="icon">💧</div>
+        <h3>Irrigation Guidance</h3>
+        <p class="hint">Know when to irrigate and when to hold off, based on soil moisture and rain forecast.</p>
+    </div>
+    <div class="feature-item">
+        <div class="icon">📊</div>
+        <h3>Historical Trends</h3>
+        <p class="hint">Track crop health and soil trends over time with easy-to-read charts.</p>
+    </div>
+    <div class="feature-item">
+        <div class="icon">🐛</div>
+        <h3>Alerts</h3>
+        <p class="hint">Get notified about disease risk, weather concerns, and soil issues as they come up.</p>
+    </div>
+</div>
+
+<div class="card" style="margin-top:1.6rem;">
+    <h3>Try the demo account</h3>
+    <p class="hint">Username: <strong>demo</strong> &nbsp;·&nbsp; Password: <strong>demo1234</strong></p>
+</div>
+{% endblock %}

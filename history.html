@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}{{ t('history') }} — {{ t('app_name') }}{% endblock %}
+{% block content %}
+<h2>📊 {{ t('historical_analysis') }}</h2>
+
+<div class="chart-card">
+    <h3>{{ t('crop_health') }} Trend</h3>
+    <canvas id="cropHealthChart" height="90"></canvas>
+</div>
+
+<div class="chart-card">
+    <h3>{{ t('soil_health') }} Trend</h3>
+    <canvas id="soilTrendChart" height="90"></canvas>
+</div>
+
+<div class="tabs">
+    <button class="tab-btn active" data-tab="tab-disease">{{ t('disease_detection') }}</button>
+    <button class="tab-btn" data-tab="tab-soil">{{ t('soil_analysis') }}</button>
+    <button class="tab-btn" data-tab="tab-weather">{{ t('weather_advisory') }}</button>
+    <button class="tab-btn" data-tab="tab-irrigation">{{ t('irrigation') }}</button>
+    <button class="tab-btn" data-tab="tab-crop">{{ t('crop_health') }}</button>
+</div>
+
+<div id="tab-disease" class="tab-panel active card">
+    {% if disease_records %}
+    <table>
+        <thead><tr><th>Date</th><th>Crop</th><th>Result</th><th>Confidence</th></tr></thead>
+        <tbody>
+        {% for r in disease_records %}
+            <tr>
+                <td>{{ r.created_at.strftime('%d %b %Y, %H:%M') }}</td>
+                <td>{{ r.crop_name }}</td>
+                <td>{{ r.predicted_label }}</td>
+                <td>{{ (r.confidence * 100) | round(1) }}%</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}<p class="hint">{{ t('no_records') }}</p>{% endif %}
+</div>
+
+<div id="tab-soil" class="tab-panel card">
+    {% if soil_records %}
+    <table>
+        <thead><tr><th>Date</th><th>Moisture</th><th>pH</th><th>N</th><th>P</th><th>K</th></tr></thead>
+        <tbody>
+        {% for r in soil_records %}
+            <tr>
+                <td>{{ r.created_at.strftime('%d %b %Y') }}</td>
+                <td>{{ r.soil_moisture }}%</td>
+                <td>{{ r.ph_value }}</td>
+                <td>{{ r.nitrogen }}</td>
+                <td>{{ r.phosphorus }}</td>
+                <td>{{ r.potassium }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}<p class="hint">{{ t('no_records') }}</p>{% endif %}
+</div>
+
+<div id="tab-weather" class="tab-panel card">
+    {% if weather_records %}
+    <table>
+        <thead><tr><th>Date</th><th>Temp</th><th>Humidity</th><th>Rainfall</th><th>Advisory</th></tr></thead>
+        <tbody>
+        {% for r in weather_records %}
+            <tr>
+                <td>{{ r.created_at.strftime('%d %b %Y') }}</td>
+                <td>{{ r.temperature }}°C</td>
+                <td>{{ r.humidity }}%</td>
+                <td>{{ r.rainfall_condition | title }}</td>
+                <td>{{ r.advisory[:70] }}...</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}<p class="hint">{{ t('no_records') }}</p>{% endif %}
+</div>
+
+<div id="tab-irrigation" class="tab-panel card">
+    {% if irrigation_records %}
+    <table>
+        <thead><tr><th>Date</th><th>Moisture</th><th>Rain Expected</th><th>Stage</th></tr></thead>
+        <tbody>
+        {% for r in irrigation_records %}
+            <tr>
+                <td>{{ r.created_at.strftime('%d %b %Y') }}</td>
+                <td>{{ r.soil_moisture }}%</td>
+                <td>{{ r.rainfall_expected | title }}</td>
+                <td>{{ r.crop_stage or '-' }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}<p class="hint">{{ t('no_records') }}</p>{% endif %}
+</div>
+
+<div id="tab-crop" class="tab-panel card">
+    {% if crop_records %}
+    <table>
+        <thead><tr><th>Date</th><th>Crop</th><th>Health Status</th></tr></thead>
+        <tbody>
+        {% for r in crop_records %}
+            <tr>
+                <td>{{ r.recorded_at.strftime('%d %b %Y') }}</td>
+                <td>{{ r.crop_name }}</td>
+                <td>{{ r.health_status }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}<p class="hint">{{ t('no_records') }}</p>{% endif %}
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}
